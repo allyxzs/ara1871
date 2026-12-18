@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: |
+          chmod +x bin/ara1871
+          ./bin/ara1871 --version
+          cargo test
+      - name: Deterministic demo and example
+        run: |
+          ./bin/ara1871 demo
+          ./bin/ara1871 inspect exemplo/entrada.json
+      - name: Deterministic chart
+        run: |
+          cargo build --release
+          ./bin/ara1871 grafico /tmp/ara1871-grafico.svg
+          diff assets/grafico.svg /tmp/ara1871-grafico.svg
